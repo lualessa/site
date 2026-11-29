@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lualessa.com/sitemap.xml
