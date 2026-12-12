@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Treino de Português PF</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef1f4;color:#14233a;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.c{max-width:420px;padding:24px;text-align:center}.e{color:#b42318;font-weight:600}button{margin-top:12px;padding:10px 20px;border:0;border-radius:999px;background:#14233a;color:#fff;font:inherit;cursor:pointer}</style>
+</head>
+<body>
+<div class="c" id="c">Carregando…</div>
+<script>
+/* Carrega a página do Treino de Português PF, guardada no Google Drive do mentor, pelo servidor do Apps Script. */
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbwU316YnXx1MHghf8ZslvkiU3BLfMWhd0PO1mBMVWY1mhoF9k4v9EGlCh-D2kTcG3Wt9w/exec';
+  var PAGINA = 'treino', CHAVE = 'pf-pagina-' + PAGINA;
+  function mostrar(html) { document.open(); document.write(html); document.close(); }
+  function falhar() { document.getElementById('c').innerHTML = '<p class="e">Não consegui carregar a página. Confira a internet e tente de novo.</p><button type="button" onclick="location.reload()">Tentar de novo</button>'; }
+  var guardada = null;
+  try { guardada = localStorage.getItem(CHAVE); } catch (e) {}
+  var ctrl = window.AbortController ? new AbortController() : null;
+  var relogio = setTimeout(function () { if (ctrl) ctrl.abort(); }, 45000);
+  var pedido = fetch(API + '?pagina=' + PAGINA, ctrl ? { signal: ctrl.signal } : {})
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+    .then(function (html) {
+      clearTimeout(relogio);
+      if (!/<\/html>\s*$/i.test(html)) throw new Error('Resposta incompleta');
+      try { localStorage.setItem(CHAVE, html); } catch (e) {}
+      return html;
+    });
+  if (guardada) { mostrar(guardada); pedido.catch(function () {}); }
+  else pedido.then(mostrar, falhar);
+})();
+</script>
+</body>
+</html>
