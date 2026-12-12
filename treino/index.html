@@ -14,7 +14,18 @@
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbwU316YnXx1MHghf8ZslvkiU3BLfMWhd0PO1mBMVWY1mhoF9k4v9EGlCh-D2kTcG3Wt9w/exec';
   var PAGINA = 'treino', CHAVE = 'pf-pagina-' + PAGINA;
-  function mostrar(html) { document.open(); document.write(html); document.close(); }
+  function mostrar(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    document.head.innerHTML = doc.head.innerHTML;
+    document.body.innerHTML = doc.body.innerHTML;
+    var velhos = document.querySelectorAll('script');
+    for (var k = 0; k < velhos.length; k++) {
+      var s = document.createElement('script');
+      s.textContent = velhos[k].textContent;
+      velhos[k].parentNode.replaceChild(s, velhos[k]);
+    }
+  }
+  function pronto(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
   function falhar() { document.getElementById('c').innerHTML = '<p class="e">Não consegui carregar a página. Confira a internet e tente de novo.</p><button type="button" onclick="location.reload()">Tentar de novo</button>'; }
   var guardada = null;
   try { guardada = localStorage.getItem(CHAVE); } catch (e) {}
@@ -28,8 +39,8 @@
       try { localStorage.setItem(CHAVE, html); } catch (e) {}
       return html;
     });
-  if (guardada) { mostrar(guardada); pedido.catch(function () {}); }
-  else pedido.then(mostrar, falhar);
+  if (guardada) { pronto(function () { mostrar(guardada); }); pedido.catch(function () {}); }
+  else pedido.then(function (html) { pronto(function () { mostrar(html); }); }, function () { pronto(falhar); });
 })();
 </script>
 </body>
