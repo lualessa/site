@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Biblioteca de prompts</title>
+<meta name="description" content="Prompts prontos, em português, para usar o Claude na advocacia, nos estudos para concursos, no ensino, na gestão do escritório e em automações.">
+<meta name="theme-color" content="#4fb3e8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+@font-face{font-family:'Outfit';font-style:normal;font-weight:500;font-display:swap;src:url(/biblioteca-de-prompts/fontes/outfit-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:500;font-display:swap;src:url(/biblioteca-de-prompts/fontes/outfit-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca-de-prompts/fontes/outfit-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca-de-prompts/fontes/outfit-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6eef6);--quiet:light-dark(#4b5e73,#9db2c6);--band:light-dark(#4fb3e8,#123f5e);--bandink:light-dark(#10223a,#eaf4fb);--card:light-dark(#ffffff,#0f2033);--line:light-dark(#d6e4ee,#22405a);--chip:light-dark(#eef6fb,#132c44);--acc:#ff7a1a;--mark:light-dark(#fff0e3,#3b2616);--markink:light-dark(#8a3a00,#ffb27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{background:var(--band);color:var(--bandink)}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:10px 0 0;max-width:68ch;font-size:17px}
+.busca{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+.busca input{flex:1 1 320px;height:52px;border-radius:12px;border:2px solid transparent;background:light-dark(#fff,#0b1726);padding:0 16px;font-size:17px}
+.busca input:focus{border-color:var(--acc);outline:none}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.areas button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid light-dark(rgba(16,34,58,.28),rgba(234,244,251,.3));background:transparent;cursor:pointer;font-weight:500}
+.areas button b{font-weight:600;margin-left:6px;opacity:.75}
+.areas button[aria-pressed=true]{background:var(--bandink);color:var(--band);border-color:var(--bandink)}
+.areas button[aria-pressed=true] b{opacity:1}
+</style>
+<header class="band">
+ <div class="wrap">
+  <h1>Biblioteca de prompts</h1>
+  <p id="sub">Prompts prontos para a advocacia, o concurso, o ensino e a gestão do escritório. Troque o que está entre colchetes, copie e cole no projeto indicado no cartão.</p>
+  <div class="busca"><input id="q" type="search" placeholder="Buscar: mandado de segurança, flashcards, honorários..." aria-label="Buscar prompts" autocomplete="off"></div>
+  <div class="areas" id="areas" role="group" aria-label="Filtrar por área"></div>
+ </div>
+</header>
+
+<style>
+.barra{border-bottom:1px solid var(--line);padding-block:14px}
+.ferr{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.ferr button{flex:none;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);cursor:pointer;font-size:14px}
+.ferr button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.linha{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:10px;font-size:15px;color:var(--quiet)}
+.linha label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;color:var(--ink)}
+.linha input{width:20px;height:20px;accent-color:var(--acc)}
+.linha button{min-height:44px;background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;padding:0 4px}
+#cont{margin-left:auto;font-weight:500;color:var(--ink)}
+</style>
+<div class="barra band" style="padding-block:14px">
+ <div class="wrap">
+  <div class="ferr" id="ferr" role="group" aria-label="Filtrar por ferramenta"></div>
+  <div class="linha">
+   <label for="sofav"><input type="checkbox" id="sofav"> Só favoritos</label>
+   <button type="button" id="limpar">Limpar filtros</button>
+   <span id="cont" aria-live="polite"></span>
+  </div>
+ </div>
+</div>
+
+<style>
+main.band{padding-top:24px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px}
+.meta{font-size:13px;color:var(--quiet);font-weight:500}
+.card h2{font-size:21px}
+.quando{margin:0;font-size:15px;color:var(--quiet)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+pre{margin:0;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;font:14.5px/1.55 Inter,system-ui,sans-serif;background:light-dark(#f6fafd,#0b1a2b);border:1px solid var(--line);border-radius:10px;padding:12px 14px;max-height:340px;overflow:auto}
+mark{background:var(--mark);color:var(--markink);border-radius:4px;padding:0 2px;font-weight:600}
+.acoes{display:flex;gap:10px;align-items:center;margin-top:2px}
+.copiar{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.copiar.ok{background:var(--acc);color:#10223a}
+.fav{min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.fav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.fav[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.fav[aria-pressed=true] svg{fill:var(--acc);stroke:var(--acc)}
+.vazio{padding:40px 0;color:var(--quiet);font-size:17px}
+</style>
+<main class="band">
+ <div class="wrap">
+  <div class="grade" id="grade"></div>
+  <p class="vazio" id="vazio" hidden>Nenhum prompt com esses filtros. Tente outra palavra ou limpe os filtros.</p>
+ </div>
+</main>
+
+<style>
+footer.band{border-top:1px solid var(--line);color:var(--quiet);font-size:15px}
+footer summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:44px;display:flex;align-items:center}
+footer dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px 16px;margin:10px 0 0}
+footer dt{color:var(--ink);font-weight:600}
+footer dd{margin:0}
+footer p{max-width:75ch}
+footer .site a{color:var(--ink);text-underline-offset:3px}
+</style>
+<footer class="band">
+ <div class="wrap">
+  <details>
+   <summary>Onde fica cada ferramenta citada nos cartões</summary>
+   <dl id="legenda"></dl>
+  </details>
+  <p>Dados de clientes entram sempre anonimizados ([CLIENTE_1], [CPF_1]). Julgado só vai para a peça depois de conferido no inteiro teor. Envios em e-mail, agenda e arquivos ficam com você: os prompts pedem leitura e sugestão. Conectores liberados: Gmail, Google Agenda, Google Drive e Jusratio, só para leitura; os demais, só quando você pedir. O Jusratio tem 8 pesquisas Pro por mês: use nos casos e deixe o acompanhamento para os sites oficiais.</p>
+  <p class="site">Os favoritos ficam salvos só neste navegador. <a href="/">lualessa.com</a> · <a href="/privacidade">Aviso de privacidade</a></p>
+ </div>
+</footer>
+
+<script>
+{
+const P = [
+// CONFIGURAR
+{a:'Configurar',s:'Projetos',t:'Entrevista de calibragem do projeto',w:'Na primeira conversa de cada projeto novo.',f:['Projeto'],p:`Antes de começarmos neste projeto, me entreviste com até 8 perguntas, uma por vez, para entender [objetivo do projeto]. Ao final, proponha um texto de instruções do projeto com no máximo 12 linhas, no formato de tópicos.`},
+{a:'Configurar',s:'Instruções',t:'Revisar minhas instruções',w:'Quando as respostas começarem a sair do jeito errado.',f:['Chat'],p:`Leia as minhas instruções atuais abaixo e aponte o que está redundante, o que está ambíguo e o que falta para [objetivo]. Devolva uma versão revisada com no máximo 2.000 caracteres.
+
+[cole as instruções]`},
+{a:'Configurar',s:'Skills',t:'Criar uma skill a partir de um fluxo',w:'Depois de fazer o mesmo trabalho pela terceira vez.',f:['Skill'],p:`Quero transformar em skill o fluxo que acabamos de fazer: [nome do fluxo]. Escreva a skill com nome, descrição de quando usar, passos numerados, checklist final e um exemplo de entrada e saída. Siga as regras das minhas instruções.`},
+{a:'Configurar',s:'Skills',t:'Skill de redação de peças',w:'Uma vez, para padronizar todas as peças.',f:['Skill','Jusratio'],p:`Crie a skill redacao-de-pecas para minhas áreas (concursos públicos, eleitoral, consumidor e administrativo). Fluxo:
+1. Perguntas sobre fatos, provas, objetivo do cliente, prazo e competência.
+2. Teses principais e subsidiárias.
+3. Pesquisa no Jusratio com tribunal, número, data e link.
+4. Estrutura do CPC: endereçamento, qualificação, fatos, fundamentos, pedidos, valor da causa e provas.
+5. Checklist de revisão, riscos e pontos a confirmar com o cliente.
+Regra fixa: nunca citar julgado que não tenha sido conferido.`},
+{a:'Configurar',s:'Skills',t:'Skill de pesquisa jurídica verificada',w:'Uma vez, para toda pesquisa sair no mesmo padrão.',f:['Skill','Jusratio'],p:`Crie a skill pesquisa-juridica-verificada: para cada pedido de pesquisa, busque no Jusratio (jurisprudência e legislação), entregue tabela com tribunal, número, data, relator, tese em uma linha, nível de autoridade e link, sinalize entendimento superado e marque como "não verificado" tudo o que não tiver fonte. Termine com a síntese: entendimento dominante, divergência e risco.`},
+{a:'Configurar',s:'Skills',t:'Skill de conteúdo dentro do Provimento 205/2021',w:'Uma vez, antes de começar a publicar.',f:['Skill'],p:`Crie a skill conteudo-oab: para cada pedido de post, carrossel, roteiro ou artigo, produza o texto no formato do canal e rode um checklist do Provimento 205/2021 da OAB (caráter informativo, sobriedade, sem captação de clientela, sem promessa de resultado, sem menção a preço, sem mercantilização). Termine apontando riscos e a versão corrigida.`},
+{a:'Configurar',s:'Skills',t:'Skill de plano de estudos',w:'Uma vez, para o plano semanal sair sempre igual.',f:['Skill','Drive'],p:`Crie a skill plano-de-estudos-consultor: lê minha planilha "Controle de Estudos", aplica ciclos de 20 h por semana, revisão espaçada (1, 7 e 30 dias), meta de questões por disciplina e uma discursiva semanal no formato FGV. Saída: tabela por dia, metas e 3 prioridades da semana.`},
+{a:'Configurar',s:'Skills',t:'Skill de kit de contratação',w:'Uma vez, antes da primeira consulta.',f:['Skill','Docs'],p:`Crie a skill kit-contratacao: a partir da ficha de triagem, gera proposta de honorários, contrato de prestação de serviços advocatícios, termo de ciência e consentimento sobre uso de IA (Recomendação 001/2024 do CFOAB), procuração e checklist de documentos, sempre com campos [entre colchetes] para eu completar.`},
+{a:'Configurar',s:'Memória',t:'Auditoria mensal da memória',w:'Uma vez por mês.',f:['Chat'],p:`Liste o que você lembra sobre mim e sobre os meus projetos. Separe em: correto, desatualizado e sensível (dados de clientes, saúde, finanças). Diga o que devo apagar em Configurações > Your Claude > Your memory.`},
+
+// ADVOCACIA
+{a:'Advocacia',s:'Atendimento',t:'Ficha de triagem a partir do relato',w:'Logo depois do primeiro contato de um potencial cliente.',f:['Projeto','Skill'],p:`Use a skill triagem-juridica. Relato do potencial cliente, já anonimizado:
+
+[cole ou dite o relato]
+
+Monte a ficha: área, fatos, prazos e urgência, documentos que faltam, viabilidade preliminar, riscos e alertas éticos. Termine com as 5 perguntas que devo fazer na consulta.`},
+{a:'Advocacia',s:'Atendimento',t:'Roteiro de consulta inicial',w:'Antes de cada primeira consulta.',f:['Projeto'],p:`Monte um roteiro de consulta inicial de [40] minutos para um caso de [concurso público / eleitoral / consumidor / administrativo]: abertura, escuta, perguntas-chave, explicação do caminho jurídico em linguagem simples, honorários e próximos passos. Inclua o que não devo prometer.`},
+{a:'Advocacia',s:'Atendimento',t:'E-mail pós-consulta',w:'No mesmo dia da consulta.',f:['Chat'],p:`Escreva o e-mail pós-consulta para [CLIENTE_1]: resumo do que ouvi, caminho sugerido, documentos pendentes com prazo, proposta de honorários em anexo e próximos passos. Tom cordial e técnico. Não envie: só me mostre o texto.`},
+{a:'Advocacia',s:'Atendimento',t:'Explicar o caso ao cliente',w:'Quando o cliente precisa decidir entre caminhos.',f:['Chat'],p:`Explique para um cliente leigo, em até 200 palavras, a situação abaixo, as opções e os riscos de cada uma, sem jargão e sem prometer resultado.
+
+[situação]`},
+{a:'Advocacia',s:'Atendimento',t:'Triagem de e-mails de potenciais clientes',w:'Uma ou duas vezes por semana.',f:['Gmail'],p:`Leia no Gmail os e-mails dos últimos [7] dias que parecem pedidos de atendimento jurídico. Para cada um: área provável, urgência (alta, média ou baixa), o que o remetente quer e uma sugestão de resposta curta. Não responda nada.`},
+{a:'Advocacia',s:'Atendimento',t:'Mensagem de andamento para o cliente',w:'Sempre que houver movimentação relevante.',f:['Chat'],p:`Escreva uma mensagem curta de WhatsApp para [CLIENTE_1] explicando este andamento: [andamento]. Linguagem simples, sem prometer prazo do Judiciário e com o próximo passo.`},
+{a:'Advocacia',s:'Pesquisa',t:'Pesquisa de jurisprudência verificada',w:'Antes de definir a tese.',f:['Jusratio'],p:`Pesquise no Jusratio a jurisprudência sobre [tese] no [STJ / STF / TSE / TJ-UF] dos últimos [5] anos. Entregue tabela com tribunal, número, data, relator, tese em uma linha, nível de autoridade e link. Separe entendimento dominante e divergente e sinalize precedentes superados.`},
+{a:'Advocacia',s:'Pesquisa',t:'Temas repetitivos e súmulas',w:'Para saber se a questão já está pacificada.',f:['Jusratio'],p:`Há tema repetitivo, repercussão geral, súmula ou súmula vinculante sobre [questão]? Pesquise no Jusratio e informe número, tese fixada, situação (vigente ou superada) e link.`},
+{a:'Advocacia',s:'Pesquisa',t:'Legislação vigente do tema',w:'Antes de fundamentar a peça.',f:['Jusratio'],p:`Busque no Jusratio a legislação federal e [estadual de UF] aplicável a [tema], só artigos em vigor, com diploma, artigo, texto e link. Aponte alterações recentes.`},
+{a:'Advocacia',s:'Pesquisa',t:'Decisões recentes do TSE',w:'Para acompanhar a matéria eleitoral.',f:['Jusratio'],p:`Liste as decisões do TSE dos últimos [90] dias sobre [prestação de contas / propaganda / registro de candidatura / inelegibilidade], com número, data, tese em uma linha e link.`},
+{a:'Advocacia',s:'Pesquisa',t:'Panorama amplo com Research',w:'Quando o tema é novo para você.',f:['Research'],p:`/deep-research Mapeie o estado atual de [tema] no Brasil: legislação, posição do STF e do STJ, doutrina majoritária, projetos de lei em tramitação e notícias dos últimos 12 meses. Cite as fontes com link e separe fato de opinião.`},
+{a:'Advocacia',s:'Pesquisa',t:'Meu caso x precedente',w:'Quando um precedente parece servir ou atrapalhar.',f:['Jusratio','Projeto'],p:`Compare os fatos do meu caso com o precedente [número], buscando o inteiro teor no Jusratio. Aponte semelhanças, diferenças relevantes e se cabe distinção (distinguishing) ou aplicação direta.
+
+Fatos do caso, anonimizados: [resumo]`},
+{a:'Advocacia',s:'Pesquisa',t:'Checagem de citações de uma peça',w:'Sempre, antes de protocolar.',f:['Jusratio'],p:`Liste todas as citações de lei, súmula e julgado da peça abaixo. Para cada uma, confira no Jusratio e diga: confirmada (com link), divergente (o que muda) ou não encontrada.
+
+[cole a peça]`},
+{a:'Advocacia',s:'Peças',t:'Mandado de segurança em concurso',w:'Eliminação, indeferimento ou preterição na nomeação.',f:['Projeto','Jusratio','Docs'],p:`PEÇA: Mandado de segurança contra [eliminação / indeferimento / não nomeação] no concurso [órgão e edital], ato de [autoridade coatora].
+Fatos: [resumo anonimizado].
+Confira o prazo decadencial de 120 dias (Lei 12.016/2009, art. 23), a prova pré-constituída e a competência. Pesquise precedentes no Jusratio. Entregue em documento, com pedido liminar.`},
+{a:'Advocacia',s:'Peças',t:'Recurso administrativo em concurso',w:'Dentro do prazo de recurso do edital.',f:['Projeto','Docs'],p:`PEÇA: Recurso administrativo contra [gabarito / questão / eliminação] no concurso [nome, banca e edital]. Use os critérios do edital (item [X]) e a bibliografia indicada. Argumentos objetivos, sem adjetivos, no limite de [N] caracteres do sistema da banca.`},
+{a:'Advocacia',s:'Peças',t:'Inicial consumerista no Juizado',w:'Casos de consumo de menor valor.',f:['Projeto','Jusratio','Docs'],p:`PEÇA: Petição inicial no Juizado Especial Cível contra [fornecedor] por [problema].
+Fatos: [resumo anonimizado].
+Fundamentos no CDC (responsabilidade do fornecedor, inversão do ônus da prova, dano moral se cabível). Confira o teto do Juizado (Lei 9.099/1995, art. 3º). Pedidos numerados, valor da causa e provas. Jurisprudência do TJ-[UF] conferida no Jusratio.`},
+{a:'Advocacia',s:'Peças',t:'Manifestação em prestação de contas eleitoral',w:'Depois do parecer técnico com apontamentos.',f:['Projeto','Jusratio','Docs'],p:`PEÇA: Manifestação em prestação de contas de campanha de [cargo, eleição] diante do parecer técnico que apontou [irregularidades].
+Para cada apontamento: fato, documento que sana, norma aplicável (resolução do TSE vigente para a eleição) e julgados do TSE ou do TRE conferidos no Jusratio. Pedido principal: [aprovação / aprovação com ressalvas].`},
+{a:'Advocacia',s:'Peças',t:'Representação por propaganda irregular',w:'Assim que a conduta for identificada.',f:['Projeto','Jusratio'],p:`PEÇA: Representação por propaganda eleitoral irregular: [conduta, meio e data]. Indique legitimidade, prazo, rito e norma aplicável; pesquise julgados do TSE no Jusratio; liste as provas necessárias (links, capturas com data e hora, ata notarial se for o caso).`},
+{a:'Advocacia',s:'Peças',t:'Notificação extrajudicial',w:'Antes de judicializar.',f:['Docs'],p:`Redija notificação extrajudicial a [fornecedor / órgão] sobre [problema], com fatos, fundamento legal, pedido claro, prazo de [10] dias para resposta e a consequência do silêncio. Tom firme e cordial.`},
+{a:'Advocacia',s:'Peças',t:'Parecer jurídico',w:'Consultivo para cliente, candidato ou partido.',f:['Docs','Jusratio'],p:`PEÇA: Parecer sobre [consulta]. Estrutura: ementa, relatório, fundamentação (legislação, jurisprudência conferida no Jusratio e doutrina com referência completa ou marcada "a verificar") e conclusão objetiva com riscos. Até [8] páginas.`},
+{a:'Advocacia',s:'Peças',t:'Revisão crítica de peça',w:'Antes da sua revisão final.',f:['Projeto'],p:`Revise a peça abaixo como um desembargador exigente: pontos fracos da tese, lacunas de prova, pedidos mal formulados, erros formais e de português. Dê as 5 correções de maior impacto, com o trecho reescrito.
+
+[cole a peça]`},
+{a:'Advocacia',s:'Peças',t:'Contrarrazões',w:'Quando a parte contrária recorrer.',f:['Projeto','Jusratio'],p:`PEÇA: Contrarrazões ao [recurso] abaixo. Rebata cada argumento na ordem em que aparece, aponte óbices de admissibilidade, se houver, e reforce os fundamentos da decisão recorrida.
+
+[cole o recurso]`},
+{a:'Advocacia',s:'Peças',t:'Preencher modelo no Word',w:'Com o seu modelo aberto no Claude para Word.',f:['Word'],p:`Preencha este modelo com os dados do caso, mantendo formatação, numeração e estilos do documento. Deixe um comentário em cada ponto que eu preciso conferir.
+
+Dados do caso, anonimizados: [resumo]`},
+{a:'Advocacia',s:'Prazos e casos',t:'Conferir um prazo',w:'Toda vez que chegar uma intimação.',f:['Chat'],p:`Ato: [intimação / publicação] em [data]; ato a praticar: [recurso, manifestação...]; rito: [CPC / eleitoral / Juizado / mandado de segurança]. Indique a regra de contagem, o termo inicial, o termo final e os feriados e suspensões que devo conferir no calendário do tribunal. Não trate o resultado como definitivo.`},
+{a:'Advocacia',s:'Prazos e casos',t:'Prazos dos próximos 14 dias',w:'No início da semana.',f:['Agenda'],p:`Leia minha Agenda e liste os eventos com "PRAZO" no título nos próximos [14] dias, do mais próximo ao mais distante, com o que falta fazer em cada um. Não crie nem altere eventos.`},
+{a:'Advocacia',s:'Prazos e casos',t:'Resumo de processo',w:'Ao assumir um caso ou retomar autos.',f:['Projeto'],p:`Resuma os autos anexos (anonimizados) em: partes, pedidos, decisões relevantes com data, fase atual, próximos prazos e riscos. Termine com 3 providências recomendadas.
+
+[anexe o PDF]`},
+{a:'Advocacia',s:'Prazos e casos',t:'Preparar audiência',w:'Na semana da audiência.',f:['Projeto'],p:`Prepare a audiência de [tipo] do caso abaixo: roteiro, perguntas para as testemunhas, pontos a provar, possíveis perguntas do juiz e proposta de acordo com limites.
+
+[resumo anonimizado]`},
+{a:'Advocacia',s:'Prazos e casos',t:'Ensaiar sustentação oral',w:'Dias antes da sessão, no modo de voz.',f:['Voz'],p:`Você é um desembargador da [turma ou câmara]. Ouça minha sustentação oral de [5] minutos sobre [tese] e me interrompa com 3 perguntas difíceis. No final, avalie clareza, tempo e força dos argumentos.`},
+
+// GESTÃO
+{a:'Gestão',s:'Estratégia',t:'Posicionamento do escritório',w:'Na primeira semana do plano de 90 dias.',f:['Projeto'],p:`Me ajude a definir o posicionamento do meu escritório. Para cada área (concursos públicos, eleitoral, consumidor e administrativo): quem é o cliente ideal, que problema resolvo, onde esse cliente procura ajuda e que conteúdo informativo o atrai. Termine com uma frase de apresentação de até 25 palavras, dentro do Provimento 205/2021.`},
+{a:'Gestão',s:'Estratégia',t:'Plano de captação ética de 90 dias',w:'Depois de definir o posicionamento.',f:['Projeto','Docs'],p:`Monte um plano de 90 dias para conquistar os primeiros clientes sem violar o Provimento 205/2021: conteúdo informativo, rede de indicações, parcerias com colegas, palestras e eventos, Perfil da Empresa no Google. Metas semanais mensuráveis e o que medir.`},
+{a:'Gestão',s:'Estratégia',t:'Estrutura jurídica do escritório',w:'Antes de formalizar o escritório.',f:['Research'],p:`Compare, para um advogado solo em início de carreira, atuar como pessoa física, sociedade unipessoal de advocacia ou sociedade de advogados: tributação, custos de abertura e manutenção, responsabilidades e quando migrar. Use fontes oficiais com link e indique o que devo confirmar com um contador.`},
+{a:'Gestão',s:'Honorários',t:'Tabela interna de honorários',w:'Antes da primeira proposta.',f:['Sheets'],p:`Crie uma planilha de honorários com os serviços das minhas 4 áreas: serviço, piso da tabela da OAB da minha seccional (coluna em branco para eu preencher), meu valor, forma de cobrança (fixo, êxito ou misto), horas estimadas e valor por hora implícito (fórmula).`},
+{a:'Gestão',s:'Honorários',t:'Proposta de honorários',w:'Até 24 h depois da consulta.',f:['Docs','Skill'],p:`Use a ficha de triagem abaixo e monte a proposta de honorários: escopo, o que não está incluído, valor e forma de pagamento, despesas, validade de [10] dias e próximos passos.
+
+[cole a ficha]`},
+{a:'Gestão',s:'Contratos',t:'Contrato de honorários',w:'Na aceitação da proposta.',f:['Docs'],p:`Redija contrato de prestação de serviços advocatícios para [serviço], com cláusulas de objeto, honorários (fixo e êxito), despesas, obrigações das partes, sigilo e LGPD, uso de IA com consentimento, rescisão e foro. Campos variáveis [entre colchetes].`},
+{a:'Gestão',s:'Contratos',t:'Termo de consentimento sobre uso de IA',w:'Junto com o contrato de todo cliente.',f:['Docs'],p:`Redija o termo de ciência e consentimento do cliente sobre o uso de inteligência artificial generativa no atendimento, conforme a Recomendação 001/2024 do CFOAB: finalidade, benefícios e limitações, riscos, medidas de segurança, revisão humana, direito de recusar e de pedir atendimento só humano, e campo de assinatura.`},
+{a:'Gestão',s:'Contratos',t:'Checklist de entrada do cliente',w:'Depois da assinatura.',f:['Docs'],p:`Monte o checklist de entrada de um cliente novo em [área]: documentos, procuração, contrato e termo assinados, pasta no Drive com padrão de nome, prazos lançados na agenda como "PRAZO – [processo] – [ato]" e primeira atualização prometida.`},
+{a:'Gestão',s:'Finanças',t:'Fluxo de caixa simples',w:'Uma vez; depois, atualização mensal.',f:['Sheets'],p:`Crie uma planilha de fluxo de caixa mensal do escritório para 12 meses: receitas (honorários, aulas, mentorias, correções), despesas fixas e variáveis, impostos estimados por percentual editável, saldo do mês, saldo acumulado e alerta de saldo negativo.`},
+{a:'Gestão',s:'Finanças',t:'Controle de honorários a receber',w:'A partir do primeiro contrato.',f:['Sheets'],p:`Crie um controle de honorários a receber: cliente (código), serviço, valor, vencimento, situação (a vencer, vencido, pago), dias de atraso (fórmula) e total por situação.`},
+{a:'Gestão',s:'Finanças',t:'Cobrança gentil',w:'Quando um pagamento atrasar.',f:['Chat'],p:`Escreva uma mensagem de cobrança gentil e firme para [CLIENTE_1], com [X] dias de atraso no valor de [R$], oferecendo [opção de parcelamento]. Não envie: só me mostre o texto.`},
+{a:'Gestão',s:'Finanças',t:'Painel do escritório',w:'No fechamento do mês.',f:['Data','Drive'],p:`Com os dados da planilha [nome] no meu Drive, monte um painel com: consultas por mês, taxa de conversão em contrato, receita por área e honorários vencidos.`},
+{a:'Gestão',s:'Organização',t:'Organizar a semana',w:'Domingo à noite ou segunda cedo.',f:['Agenda','Chat'],p:`Minha semana: [compromissos e tarefas]. Organize em blocos de segunda a sábado, respeitando 20 h de estudo, 2 conteúdos, atendimentos e aulas. Mostre a grade e o que fica para a semana seguinte. Não crie eventos.`},
+{a:'Gestão',s:'Organização',t:'Transformar reunião em tarefas',w:'Logo depois de uma reunião ou aula.',f:['Chat'],p:`Abaixo estão minhas anotações da reunião. Extraia decisões, tarefas com responsável e prazo, dúvidas em aberto e o e-mail de resumo para os participantes (só o texto).
+
+[anotações]`},
+
+// CONTEÚDO
+{a:'Conteúdo',s:'Planejamento',t:'Calendário editorial de 4 semanas',w:'No início de cada mês.',f:['Sheets'],p:`Crie um calendário editorial de 4 semanas com 2 conteúdos por semana: data, canal (Instagram, LinkedIn, YouTube, blog), tema, formato, gancho, área e status. Equilibre direito (informativo) e estudo para concursos.`},
+{a:'Conteúdo',s:'Planejamento',t:'Pautas a partir das dúvidas recebidas',w:'Uma vez por mês.',f:['Gmail'],p:`Leia os e-mails dos últimos [30] dias de alunos e potenciais clientes e liste as 10 dúvidas mais frequentes como pautas de conteúdo, sem identificar ninguém.`},
+{a:'Conteúdo',s:'Redes',t:'Carrossel informativo',w:'Um por semana.',f:['Design','Skill'],p:`POST: Crie um carrossel de [6] telas sobre [tema, por exemplo: eliminação em teste físico de concurso e o que diz a jurisprudência]. Tela 1 com gancho, telas 2 a 5 com o conteúdo, tela 6 com resumo e convite para seguir o perfil. Depois do texto, monte o visual no Design.`},
+{a:'Conteúdo',s:'Redes',t:'Roteiro de vídeo curto',w:'Para Reels, Shorts e TikTok.',f:['Chat'],p:`Roteiro de vídeo de 60 segundos sobre [tema]: gancho nos 3 primeiros segundos, 3 pontos, fechamento e texto de legenda. Linguagem falada e sem promessa de resultado.`},
+{a:'Conteúdo',s:'Redes',t:'Transformar um julgado em conteúdo',w:'Quando sair uma decisão relevante.',f:['Jusratio'],p:`Busque no Jusratio o julgado [número] e transforme em: 1 post de até 150 palavras, 1 roteiro de 60 segundos e 3 perguntas que o público costuma fazer sobre o tema. Explique o efeito prático para candidatos ou consumidores.`},
+{a:'Conteúdo',s:'Redes',t:'Revisão OAB de um texto',w:'Antes de publicar qualquer conteúdo jurídico.',f:['Skill'],p:`Revise o texto abaixo pelo Provimento 205/2021 da OAB: aponte cada trecho com risco (captação, mercantilização, promessa, autopromoção, sensacionalismo), explique o motivo e proponha a versão segura.
+
+[cole o texto]`},
+{a:'Conteúdo',s:'Redes',t:'Bio profissional',w:'Na fase de presença do plano.',f:['Chat'],p:`Escreva 3 versões de bio (Instagram, LinkedIn e site) para mim: advogado em concursos públicos, eleitoral, consumidor e administrativo, professor e mentor de discursivas. Sóbrias, informativas e dentro do Provimento 205/2021.`},
+{a:'Conteúdo',s:'YouTube e blog',t:'Roteiro de vídeo longo',w:'Um ou dois por mês.',f:['Docs'],p:`Roteiro de vídeo de [10] minutos para o YouTube sobre [tema]: 3 opções de título, texto curto para a miniatura, abertura, capítulos com tempo, exemplos, perguntas frequentes e fechamento. Liste as fontes que vou citar.`},
+{a:'Conteúdo',s:'YouTube e blog',t:'Artigo de blog',w:'Para temas que as pessoas buscam no Google.',f:['Docs','Research'],p:`Escreva um artigo de blog de 1.000 palavras sobre [tema] para [público]: título, subtítulos com termos de busca naturais, resposta direta no primeiro parágrafo, exemplos e fontes com link. Sem jargão desnecessário.`},
+{a:'Conteúdo',s:'YouTube e blog',t:'Newsletter do mês',w:'No fim de cada mês.',f:['Docs'],p:`Monte a newsletter do mês: 3 novidades jurídicas das minhas áreas (com link oficial), 1 dica de estudo para concursos, 1 artigo do blog e a agenda de aulas. Até 600 palavras.`},
+{a:'Conteúdo',s:'YouTube e blog',t:'Uma aula em 5 conteúdos',w:'Depois de gravar ou dar uma aula.',f:['Chat'],p:`A partir da transcrição desta aula, extraia 5 conteúdos: 2 posts, 1 roteiro curto, 1 artigo e 1 carrossel, cada um com gancho e público.
+
+[cole a transcrição]`},
+{a:'Conteúdo',s:'Site',t:'Página de apresentação do escritório',w:'Na fase de presença do plano.',f:['Design'],p:`Crie a página de apresentação do meu escritório: quem sou, áreas de atuação com explicação informativa, artigos recentes e contato. Visual sóbrio, sem depoimentos de clientes e sem promessas.`},
+
+// CONCURSO
+{a:'Concurso',s:'Plano',t:'Diagnóstico do edital',w:'Assim que tiver o edital (ou o último publicado).',f:['Projeto'],p:`Com o edital de Consultor Legislativo – [Senado / Câmara] anexo, monte uma tabela: disciplina, tópicos, peso na prova, minha autoavaliação de 0 a 5 (em branco) e prioridade sugerida. Destaque os tópicos mais cobrados nas provas da FGV anexas.`},
+{a:'Concurso',s:'Plano',t:'Plano de 12 semanas',w:'No início de cada ciclo.',f:['Projeto','Sheets'],p:`Monte um plano de 12 semanas, com 20 h por semana, para Consultor Legislativo – Direitos Humanos e Cidadania: ciclos de disciplinas, metas de questões, revisões em 1, 7 e 30 dias e uma discursiva por semana. Entregue em planilha.`},
+{a:'Concurso',s:'Plano',t:'Planilha de controle de estudos',w:'Uma vez; depois, todo dia.',f:['Sheets'],p:`Crie a planilha "Controle de Estudos": data, disciplina, tópico, horas, questões feitas, acertos, percentual (fórmula), tipo de erro (conteúdo, interpretação, atenção, pegadinha) e próxima revisão (fórmula: +1, +7 ou +30 dias).`},
+{a:'Concurso',s:'Plano',t:'Painel de desempenho',w:'No fim de cada mês.',f:['Data'],p:`Com a minha planilha de estudos, monte um painel: horas por semana, percentual de acertos por disciplina, evolução das últimas 8 semanas e os 10 tópicos com mais erros.`},
+{a:'Concurso',s:'Plano',t:'Balanço semanal',w:'Domingo, antes do plano da semana.',f:['Projeto'],p:`Balanço da semana: [horas, questões, acertos, dificuldades]. Diga o que funcionou, onde estou perdendo pontos e o ajuste de plano para a próxima semana.`},
+{a:'Concurso',s:'Questões',t:'Questões no estilo FGV',w:'Depois de cada bloco de teoria.',f:['Projeto'],p:`ESTUDO: Crie [10] questões de múltipla escolha no estilo FGV, com 5 alternativas, sobre [tópico]. Enunciados contextualizados, gabarito comentado e o fundamento de cada alternativa.`},
+{a:'Concurso',s:'Questões',t:'Itens no estilo Cebraspe',w:'Para treinar o certo ou errado.',f:['Projeto'],p:`ESTUDO: Crie [20] itens de certo ou errado no estilo Cebraspe sobre [tópico], com as pegadinhas típicas da banca, gabarito e justificativa de uma linha.`},
+{a:'Concurso',s:'Questões',t:'App de simulado',w:'Para simulados com tempo.',f:['App'],p:`Crie um app de simulado com [30] questões de [disciplinas] no estilo [FGV / Cebraspe]: cronômetro, uma questão por tela, correção no final, desempenho por disciplina e revisão dos erros.`},
+{a:'Concurso',s:'Questões',t:'Entender meu erro',w:'Em toda questão errada que surpreender.',f:['Projeto'],p:`Errei esta questão. Explique o raciocínio da banca, por que a minha resposta está errada e registre o erro na minha lista de erros recorrentes.
+
+Questão: [cole]
+Minha resposta: [ ]
+Gabarito: [ ]`},
+{a:'Concurso',s:'Questões',t:'Atualidades do Congresso',w:'Uma vez por mês.',f:['Research'],p:`/deep-research Levante os principais temas de direitos humanos e cidadania discutidos no Congresso Nacional nos últimos 12 meses: proposições, relatores, situação e pontos controversos, com links oficiais da Câmara e do Senado.`},
+{a:'Concurso',s:'Revisão',t:'Flashcards de um tópico',w:'Ao fechar cada tópico.',f:['Projeto'],p:`Crie [30] flashcards de [tópico] no formato pergunta e resposta curta, priorizando o que a FGV cobra. Entregue em tabela de duas colunas.`},
+{a:'Concurso',s:'Revisão',t:'App de flashcards com revisão espaçada',w:'Para revisar no celular.',f:['App'],p:`Crie um app de flashcards com os cartões abaixo: revisão espaçada (difícil, médio, fácil), progresso salvo neste navegador e modo só com os errados.
+
+[cole os cartões]`},
+{a:'Concurso',s:'Revisão',t:'Mapa mental',w:'Para ver o tópico inteiro de uma vez.',f:['Whiteboard'],p:`Coloque num quadro branco o mapa mental de [tópico]: conceito central, ramos por subtópico, dispositivos legais e precedentes-chave.`},
+{a:'Concurso',s:'Revisão',t:'Texto com lacunas',w:'Revisão de 1 e de 7 dias.',f:['Projeto'],p:`Transforme este resumo em um texto com lacunas para eu completar de memória. Depois que eu responder, corrija e destaque o que esqueci.
+
+[cole o resumo]`},
+{a:'Concurso',s:'Revisão',t:'Revisão oral',w:'No trânsito ou na caminhada, no modo de voz.',f:['Voz'],p:`Me faça 10 perguntas orais sobre [tópico], uma por vez. Espere a minha resposta e corrija na hora. No final, diga os 3 pontos que preciso revisar.`},
+{a:'Concurso',s:'Revisão',t:'Quadro comparativo',w:'Para institutos que se confundem.',f:['Chat'],p:`Monte um quadro comparativo entre [institutos, por exemplo: ADI, ADC, ADPF e ADO]: objeto, legitimados, parâmetro, efeitos e precedentes-chave.`},
+{a:'Concurso',s:'Discursivas',t:'Questão discursiva no formato da banca',w:'Uma por semana.',f:['Projeto'],p:`Crie uma questão discursiva no estilo FGV para Consultor Legislativo – Direitos Humanos e Cidadania, no formato [dissertação / parecer / nota técnica / voto de relator], com comando, limite de [30] linhas e espelho de correção com critérios e pesos.`},
+{a:'Concurso',s:'Discursivas',t:'Corrigir minha discursiva',w:'Logo depois de escrever.',f:['Skill','Projeto'],p:`Use a skill correcao-discursivas. Corrija a minha resposta (anexa) ao comando abaixo, pelo espelho da banca: nota por critério, erros de norma culta (inclusive crase) e um texto-modelo.
+
+Comando: [cole]`},
+{a:'Concurso',s:'Discursivas',t:'Atualizar o app Acento Grave',w:'A cada novo espelho corrigido.',f:['Skill','App'],p:`Use a skill atualizar-app-acento-grave com os erros do novo espelho anexo.`},
+{a:'Concurso',s:'Discursivas',t:'Parecer legislativo guiado',w:'Para treinar o formato típico do cargo.',f:['Projeto'],p:`Mostre a estrutura de um parecer de comissão sobre [projeto de lei hipotético em direitos humanos]: relatório, análise de constitucionalidade, juridicidade, técnica legislativa (Lei Complementar 95/1998) e mérito, e voto. Depois, peça que eu escreva e corrija a minha versão.`},
+{a:'Concurso',s:'Discursivas',t:'Banco de argumentos',w:'Para cada grande tema do edital.',f:['Projeto'],p:`Monte um banco de argumentos para discursivas sobre [tema]: dispositivos constitucionais, tratados internacionais, leis, precedentes do STF e da Corte Interamericana, dados oficiais e autores de referência. Uma linha de uso para cada item e "a verificar" no que não tiver fonte.`},
+
+// ENSINO
+{a:'Ensino',s:'Mentoria',t:'Correção em lote',w:'Quando chegam várias respostas ao mesmo tema.',f:['Skill','Projeto'],p:`Use a skill correcao-discursivas para corrigir as [N] respostas anexas ao mesmo comando. Entregue tabela com aluno (código), nota por critério e nota final, e um feedback individual de até 120 palavras para cada um.`},
+{a:'Ensino',s:'Mentoria',t:'Painel da turma',w:'Depois de cada rodada de correção.',f:['Data'],p:`Com as notas da correção em lote, monte um painel da turma: média por critério, erros mais frequentes e os 3 temas para a próxima aula.`},
+{a:'Ensino',s:'Mentoria',t:'Feedback que motiva e corrige',w:'Antes de devolver uma correção.',f:['Projeto'],p:`Reescreva este feedback para o aluno [código], mantendo o rigor: comece pelo que funcionou, depois 3 ajustes com exemplo reescrito e uma meta para a próxima resposta.
+
+[cole o feedback]`},
+{a:'Ensino',s:'Mentoria',t:'Plano de mentoria individual',w:'Na entrada de um mentorado.',f:['Projeto','Docs'],p:`Monte o plano de mentoria de 8 semanas para um aluno que estuda para [concurso], com [horas] por semana e dificuldade em [ponto]. Metas semanais, entregas e critérios de avaliação.`},
+{a:'Ensino',s:'Mentoria',t:'Rubrica de correção',w:'Uma vez por banca ou cargo.',f:['Docs'],p:`Crie uma rubrica de correção de discursivas para [banca / cargo], com 5 critérios, descritores de desempenho (insuficiente, regular, bom, excelente) e pesos.`},
+{a:'Ensino',s:'Aulas',t:'Aula em slides',w:'Na preparação de cada aula.',f:['Slides'],p:`AULA: Crie uma apresentação de [15] slides sobre [tema] para [público]: objetivo, caso prático de abertura, conteúdo em blocos, quadro comparativo, questões comentadas e síntese final. Notas do apresentador em cada slide.`},
+{a:'Ensino',s:'Aulas',t:'Plano de aula',w:'Para aulas da graduação ou de cursos.',f:['Docs'],p:`Plano de aula de [100] minutos sobre [tema] para [turma]: objetivos, metodologia ativa, sequência com tempos, materiais, avaliação e bibliografia (só obras que você puder confirmar; o resto marcado "a verificar").`},
+{a:'Ensino',s:'Aulas',t:'Estudo de caso para a turma',w:'Para aulas práticas.',f:['Chat'],p:`Crie um estudo de caso realista e fictício sobre [tema] para discussão em sala: fatos, documentos, 4 perguntas e a resolução comentada para o professor.`},
+{a:'Ensino',s:'Aulas',t:'Quiz interativo da aula',w:'No fim da aula.',f:['App'],p:`Crie um quiz interativo de [10] questões sobre a aula de hoje ([tema]), com explicação depois de cada resposta e placar final.`},
+{a:'Ensino',s:'Universidade',t:'Projeto de pesquisa',w:'Para editais, orientações ou seleções.',f:['Docs'],p:`Me ajude a estruturar um projeto de pesquisa sobre [tema]: problema, hipótese, objetivos, justificativa, metodologia, cronograma e referências (só verificáveis; o resto marcado "a verificar"). Normas ABNT.`},
+{a:'Ensino',s:'Universidade',t:'Revisão de literatura',w:'No início de uma pesquisa.',f:['Research'],p:`/deep-research Faça uma revisão de literatura sobre [tema] com artigos revisados por pares e teses: autor, ano, título, periódico, DOI ou link e achado principal. Termine com as lacunas de pesquisa.`},
+{a:'Ensino',s:'Universidade',t:'Referências na ABNT',w:'Na revisão final de um texto.',f:['Chat'],p:`Formate as referências abaixo pela NBR 6023 e aponte os dados que faltam. Não invente nenhum dado.
+
+[cole as referências]`},
+{a:'Ensino',s:'Universidade',t:'Feedback de orientação',w:'A cada capítulo entregue.',f:['Projeto'],p:`Leia o capítulo do orientando (anexo) e dê feedback sobre o problema de pesquisa, a coerência entre objetivos e método, a argumentação, o uso de fontes e a escrita. Não reescreva o texto: aponte e dê exemplos.`},
+{a:'Ensino',s:'Universidade',t:'Análise qualitativa de textos',w:'Para entrevistas, decisões ou documentos.',f:['Chat'],p:`Analise os textos anexos por análise de conteúdo: categorias iniciais, frequência de cada uma, trechos representativos e os termos mais recorrentes. Explique o método passo a passo para eu poder replicar.`},
+
+// AUTOMAÇÕES
+{a:'Automações',s:'Rotinas agendadas',t:'Briefing do dia',w:'Opcional: você já tem um Morning brief diário. Use se quiser a versão com prazos.',f:['Agendada','Gmail','Agenda'],p:`Todo dia útil às 6h40, faça meu briefing do dia, só lendo (não envie, não crie e não altere nada):
+1. Gmail, últimas 24 h: e-mails que pedem ação, agrupados em Clientes e potenciais clientes, Tribunais e prazos, Alunos e mentorias, Universidade e Outros. Para cada um: remetente, assunto, o que pedem e prazo.
+2. Agenda de hoje e de amanhã, com conflitos.
+3. Eventos com "PRAZO" no título nos próximos 7 dias.
+4. Sugestão de resposta para os 3 e-mails mais importantes, só no relatório.
+5. As 3 prioridades do dia, incluindo o bloco de estudo.`},
+{a:'Automações',s:'Rotinas agendadas',t:'Radar jurídico semanal',w:'Já agendada: segundas, 7h10. Use o texto para recriar ou ajustar.',f:['Agendada','Research'],p:`Toda segunda às 7h10, monte meu radar jurídico da semana anterior, só lendo e só com pesquisa na web em fontes oficiais (sem Jusratio e sem outros conectores):
+1. Novidades decididas ou publicadas nos últimos 7 dias no STF, STJ, TSE, Planalto, Diário Oficial da União e CNJ sobre concursos públicos, direito eleitoral, consumidor e administrativo, com órgão, número, data, a novidade em 2 linhas e link oficial.
+2. Impacto prático de cada item em 1 linha.
+3. Três pautas de conteúdo informativo dentro do Provimento 205/2021.
+Marque como "não verificado" o que não conferir na página oficial.`},
+{a:'Automações',s:'Rotinas agendadas',t:'Radar do concurso',w:'Já agendada: sextas, 14h40. Use o texto para recriar ou ajustar.',f:['Agendada','Research'],p:`Toda sexta às 14h40, pesquise na web novidades sobre os concursos de Consultor Legislativo do Senado Federal e da Câmara dos Deputados: comissão, banca, autorização, orçamento, edital e cronograma. Só fatos com data e link. Se não houver novidade, responda "sem novidades" e mostre a última notícia conhecida, com a data.`},
+{a:'Automações',s:'Rotinas agendadas',t:'Plano de estudos da semana',w:'Já agendada: domingos, 17h40. Use o texto para recriar ou ajustar.',f:['Agendada','Drive'],p:`Todo domingo às 17h40, leia a planilha "Controle de Estudos" no meu Google Drive e monte o plano da próxima semana, só lendo: balanço da semana (horas, questões, acertos, erros recorrentes), plano de 20 h de segunda a sábado com metas, uma discursiva no formato FGV, duas revisões de erros e as 3 prioridades.`},
+{a:'Automações',s:'Rotinas agendadas',t:'Revisão semanal do escritório',w:'Já agendada: sextas, 17h20. Use o texto para recriar ou ajustar.',f:['Agendada','Gmail','Agenda','Drive'],p:`Toda sexta às 17h20, faça a revisão semanal do meu escritório, só lendo Gmail, Agenda e Drive: contatos novos e potenciais clientes com o próximo passo de cada um, consultas realizadas e marcadas, conteúdos publicados, pendências financeiras e três prioridades para a próxima semana.`},
+{a:'Automações',s:'Mac',t:'Organizar uma pasta do Mac',w:'Com a pasta conectada no app de desktop.',f:['Desktop'],p:`Na pasta [Escritório/Modelos], liste os arquivos e proponha uma organização por área e tipo de peça, com o padrão de nome "AAAA-MM-DD_area_tipo_descricao". Só renomeie ou mova depois que eu aprovar. Não apague nada.`},
+{a:'Automações',s:'Mac',t:'Extrair dados de PDFs para planilha',w:'Para organizar documentos recebidos.',f:['Desktop','Sheets'],p:`Leia os PDFs da pasta [nome] e monte uma planilha com: arquivo, tipo de documento, data, partes (em código) e prazos mencionados.`},
+{a:'Automações',s:'Navegador',t:'Consulta em site público',w:'Para dados públicos, sem login.',f:['Navegador'],p:`Abra [site público, por exemplo o DivulgaCand do TSE] e levante [informação pública]. Registre a fonte e a data da consulta. Não faça login em nenhum site.`},
+{a:'Automações',s:'Celular',t:'Ditado depois da consulta',w:'Ao sair de uma consulta, pelo celular.',f:['Voz'],p:`Vou ditar o relato da consulta. Organize em ficha de triagem, sem nomes reais, e liste o que preciso pedir ao cliente.
+
+[dite o relato]`},
+{a:'Automações',s:'Artefatos',t:'Checklist a partir de um guia',w:'Para acompanhar uma implantação.',f:['Sheets'],p:`Transforme a seção [nome da seção] do meu guia em uma planilha de checklist com tarefa, prazo, situação (a fazer, fazendo, feito) e observações.`},
+{a:'Automações',s:'Artefatos',t:'Instalar um artefato como app',w:'Para apps que você usa todo dia.',f:['App','Desktop'],p:`No app de desktop, abra o artefato [nome], clique no menu do título e escolha "Install as app". Depois, peça: "Adicione um atalho de teclado para abrir este app e lembre o progresso neste computador."`}
+];
+
+const A = ['Todas','Configurar','Advocacia','Gestão','Conteúdo','Concurso','Ensino','Automações'];
+const T = ['Chat','Projeto','Jusratio','Research','Docs','Word','Slides','Sheets','Data','Design','Whiteboard','App','Skill','Gmail','Agenda','Drive','Agendada','Desktop','Navegador','Voz'];
+const L = {
+ Chat:'Conversa comum, sem projeto. Para dúvidas e textos curtos.',
+ Projeto:'Projetos (claude.ai/projects): instruções, arquivos e memória próprios de cada frente.',
+ Jusratio:'Conector de jurisprudência e legislação, no plano gratuito: 8 pesquisas Pro por mês, reservadas para os casos.',
+ Research:'Pesquisa profunda: digite /deep-research ou use "+" > Research.',
+ Docs:'Documento editável no Claude; exporta para Word, PDF e Google Docs.',
+ Word:'Claude dentro do Word (add-in da Microsoft AppSource).',
+ Slides:'Apresentação no Claude; exporta para PowerPoint e PDF.',
+ Sheets:'Planilha com fórmulas no Claude; exporta .xlsx.',
+ Data:'Painel de gráficos e números a partir dos seus dados.',
+ Design:'Tela de design para posts, carrosséis, páginas e peças visuais.',
+ Whiteboard:'Quadro branco para mapas mentais e fluxos.',
+ App:'Artefato interativo (quiz, simulado, flashcards), instalável como app no Mac.',
+ Skill:'Habilidade salva em Personalizar > Skills; dispara pelo nome ou pelo assunto.',
+ Gmail:'Conector do Gmail: lê e sugere; envio sempre com a sua aprovação.',
+ Agenda:'Conector do Google Agenda: lê; criar ou alterar só com a sua aprovação.',
+ Drive:'Conector do Google Drive: lê documentos e planilhas.',
+ Agendada:'Tarefa agendada: roda sozinha na nuvem (barra lateral > Scheduled).',
+ Desktop:'App de desktop do Mac, com pasta conectada.',
+ Navegador:'Navegador integrado ao app de desktop, só para páginas públicas.',
+ Voz:'Modo de voz ou ditado, melhor no celular.'
+};
+const slug = t => t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hl = s => esc(s).replace(/\[([^\]]*)\]/g,'<mark>[$1]</mark>');
+P.forEach(p => { p.id = slug(p.t); p.k = norm([p.a,p.s,p.t,p.w,p.f.join(' '),p.p].join(' ')); });
+
+const st = {a:'Todas', f:'', q:'', fav:false};
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem('bp-favs') || '[]')); } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem('bp-filtros') || 'null'); if (s) { if (A.includes(s.a)) st.a = s.a; if (T.includes(s.f)) st.f = s.f; st.fav = !!s.fav; } } catch (e) {}
+const salvar = () => { try { localStorage.setItem('bp-favs', JSON.stringify([...favs])); localStorage.setItem('bp-filtros', JSON.stringify({a:st.a, f:st.f, fav:st.fav})); } catch (e) {} };
+
+const $ = id => document.getElementById(id);
+const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+
+$('sub').textContent = P.length + ' prompts prontos para a advocacia, o concurso, o ensino e a gestão do escritório. Troque o que está entre colchetes, copie e cole no projeto indicado no cartão.';
+$('legenda').innerHTML = T.map(t => '<dt>' + esc(t) + '</dt><dd>' + esc(L[t]) + '</dd>').join('');
+
+function filtrados() {
+ const q = norm(st.q.trim());
+ const ws = q ? q.split(/\s+/) : [];
+ return P.filter(p => (st.a === 'Todas' || p.a === st.a) && (!st.f || p.f.includes(st.f)) && (!st.fav || favs.has(p.id)) && ws.every(w => p.k.includes(w)));
+}
+
+function render() {
+ const base = P.filter(p => (!st.f || p.f.includes(st.f)) && (!st.fav || favs.has(p.id)));
+ $('areas').innerHTML = A.map(a => {
+  const n = a === 'Todas' ? base.length : base.filter(p => p.a === a).length;
+  return '<button type="button" data-a="' + esc(a) + '" aria-pressed="' + (st.a === a) + '">' + esc(a) + '<b>' + n + '</b></button>';
+ }).join('');
+ $('ferr').innerHTML = '<button type="button" data-f="" aria-pressed="' + (!st.f) + '">Todas as ferramentas</button>' + T.map(t => '<button type="button" data-f="' + esc(t) + '" aria-pressed="' + (st.f === t) + '">' + esc(t) + '</button>').join('');
+ $('sofav').checked = st.fav;
+ const lista = filtrados();
+ $('cont').textContent = lista.length + (lista.length === 1 ? ' prompt' : ' prompts');
+ $('vazio').hidden = lista.length > 0;
+ $('grade').innerHTML = lista.map(p => {
+  const fv = favs.has(p.id);
+  return '<article class="card" id="' + esc(p.id) + '">' +
+   '<div class="meta">' + esc(p.a) + ' · ' + esc(p.s) + '</div>' +
+   '<h2>' + esc(p.t) + '</h2>' +
+   '<p class="quando">' + esc(p.w) + '</p>' +
+   '<div class="tags">' + p.f.map(f => '<span>' + esc(f) + '</span>').join('') + '</div>' +
+   '<pre>' + hl(p.p) + '</pre>' +
+   '<div class="acoes"><button type="button" class="copiar" data-copy="' + esc(p.id) + '">Copiar prompt</button>' +
+   '<button type="button" class="fav" data-fav="' + esc(p.id) + '" aria-pressed="' + fv + '" aria-label="' + (fv ? 'Remover dos favoritos' : 'Marcar como favorito') + '">' + star + (fv ? 'Favorito' : 'Favoritar') + '</button></div>' +
+   '</article>';
+ }).join('');
+}
+
+async function copiar(txt, btn, pre) {
+ let ok = false;
+ try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {}
+ if (!ok) {
+  try {
+   const ta = document.createElement('textarea');
+   ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+   document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove();
+  } catch (e) {}
+ }
+ if (ok) {
+  btn.textContent = 'Copiado'; btn.classList.add('ok');
+  setTimeout(() => { btn.textContent = 'Copiar prompt'; btn.classList.remove('ok'); }, 1600);
+ } else {
+  const r = document.createRange(); r.selectNodeContents(pre);
+  const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  btn.textContent = 'Texto selecionado: use Cmd+C';
+  setTimeout(() => { btn.textContent = 'Copiar prompt'; }, 2600);
+ }
+}
+
+document.addEventListener('click', e => {
+ const b = e.target.closest('button');
+ if (!b) return;
+ if (b.dataset.a !== undefined) { st.a = b.dataset.a; salvar(); render(); return; }
+ if (b.dataset.f !== undefined) { st.f = b.dataset.f; salvar(); render(); return; }
+ if (b.dataset.copy) { const p = P.find(x => x.id === b.dataset.copy); if (p) copiar(p.p, b, b.closest('.card').querySelector('pre')); return; }
+ if (b.dataset.fav) { const id = b.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); salvar(); render(); const el = document.querySelector('[data-fav="' + CSS.escape(id) + '"]'); if (el) el.focus(); return; }
+ if (b.id === 'limpar') { st.a = 'Todas'; st.f = ''; st.q = ''; st.fav = false; $('q').value = ''; salvar(); render(); }
+});
+$('q').addEventListener('input', e => { st.q = e.target.value; render(); });
+$('sofav').addEventListener('change', e => { st.fav = e.target.checked; salvar(); render(); });
+
+render();
+}
+</script>
+</body>
+</html>
