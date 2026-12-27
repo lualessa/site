@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>QG</title>
+<meta name="theme-color" content="#2230e0">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fontes/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fontes/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fontes/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(fontes/inter-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:600;font-display:swap;src:url(fontes/inter-tight-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:700;font-display:swap;src:url(fontes/inter-tight-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:800;font-display:swap;src:url(fontes/inter-tight-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:900;font-display:swap;src:url(fontes/inter-tight-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fontes/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fontes/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+body.trancado{margin:0;min-height:100vh;background:#2230e0;color:#0b1026;font:16px/1.55 Inter,system-ui,sans-serif}
+#lock{min-height:100vh;display:grid;place-items:center;padding:28px 16px;box-sizing:border-box}
+#lock *{box-sizing:border-box}
+#lock .caixa{width:min(100%,440px);display:grid;gap:18px}
+#lock .marca{display:flex;align-items:center;gap:12px;color:#fff}
+#lock .logo{width:48px;height:48px;border-radius:13px;background:#ff5530;display:grid;place-items:center;font:900 20px "Inter Tight",Inter,sans-serif;letter-spacing:-.04em;color:#fff}
+#lock .marca b{display:block;font:800 22px/1.1 "Inter Tight",Inter,sans-serif}
+#lock .marca small{color:rgb(255 255 255/.8);font-size:14px}
+#lockform{display:grid;gap:14px;background:#fff;border-radius:22px;padding:24px 22px;box-shadow:0 18px 48px rgb(4 8 60/.35)}
+#lockform label{display:grid;gap:6px;font-weight:600;font-size:15px}
+#lockform input[type=email],#lockform input[type=password]{min-height:48px;border:1.5px solid #c9ccd8;border-radius:12px;padding:10px 12px;font:16px Inter,system-ui,sans-serif;background:#fff;color:#0b1026}
+#lockform .lk-rem{display:flex;align-items:center;gap:10px;font-weight:500}
+#lockform .lk-rem input{width:20px;height:20px}
+#lockform button{min-height:50px;border:0;border-radius:12px;font:700 17px Inter,system-ui,sans-serif;background:#2230e0;color:#fff;cursor:pointer}
+#lockform button[disabled]{opacity:.6;cursor:progress}
+#lockform :focus-visible{outline:3px solid #ff5530;outline-offset:2px}
+#lk-msg{margin:0;min-height:1.4em;color:#c42a1c;font-weight:600}
+#lk-msg.info{color:#4a5175}
+#lock .nota{margin:0;color:rgb(255 255 255/.85);font-size:14px}
+#lock .nota a{color:#fff}
+#qg-sair svg{width:20px;height:20px}
+</style>
+</head>
+<body class="trancado">
+<div id="lock">
+  <div class="caixa">
+    <div class="marca"><span class="logo" aria-hidden="true">QG</span><span><b>QG</b><small>Área restrita</small></span></div>
+    <form id="lockform" autocomplete="on">
+      <label>E-mail<input id="lk-user" type="email" autocomplete="username" required></label>
+      <label>Senha<input id="lk-pw" type="password" autocomplete="current-password" required></label>
+      <label class="lk-rem"><input id="lk-rem" type="checkbox"> Manter conectado neste aparelho</label>
+      <button type="submit" id="lk-go">Entrar</button>
+      <p id="lk-msg" role="alert"></p>
+    </form>
+    <p class="nota">Em computador de outra pessoa, não marque "Manter conectado". <a href="/">Voltar para lualessa.com</a></p>
+  </div>
+</div>
+<noscript><p style="color:#fff;text-align:center">Esta página precisa de JavaScript.</p></noscript>
+<script type="application/json" id="cofre">{"v": 1, "kid": "6ece5ffbc236c8ce2a9080b3", "kdf": {"iter": 600000, "salt": "yKRHINR7PJAjLe1+r4cpuQ=="}, "priv": {"ct": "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", "iv": "xvxLw/BTLV+RJghs"}}</script>
+<script>
+{
+const V = JSON.parse(document.getElementById('cofre').textContent);
+const $ = id => document.getElementById(id);
+const b64d = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+
+async function chave(email, pw) {
+  const raw = await crypto.subtle.importKey('raw', new TextEncoder().encode(email.trim().toLowerCase() + '\n' + pw), 'PBKDF2', false, ['deriveKey']);
+  const kek = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64d(V.kdf.salt), iterations: V.kdf.iter, hash: 'SHA-256'}, raw, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  const p8 = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64d(V.priv.iv)}, kek, b64d(V.priv.ct));
+  return crypto.subtle.importKey('pkcs8', p8, {name: 'RSA-OAEP', hash: 'SHA-256'}, false, ['unwrapKey']);
+}
+async function abrir(pk, caixa) {
+  const ck = await crypto.subtle.unwrapKey('raw', b64d(caixa.ek), pk, {name: 'RSA-OAEP'}, {name: 'AES-GCM'}, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64d(caixa.iv)}, ck, b64d(caixa.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+function kdb() { return new Promise((res, rej) => { const r = indexedDB.open('qg-chave', 1); r.onupgradeneeded = () => r.result.createObjectStore('k'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function keyGet() { try { const d = await kdb(); return await new Promise(res => { const q = d.transaction('k').objectStore('k').get(V.kid); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); } catch (e) { return null; } }
+async function keyPut(k) { try { const d = await kdb(); await new Promise(res => { const t = d.transaction('k', 'readwrite'); t.objectStore('k').put(k, V.kid); t.oncomplete = res; t.onerror = res; }); } catch (e) {} }
+async function keyClear() { try { const d = await kdb(); await new Promise(res => { const t = d.transaction('k', 'readwrite'); t.objectStore('k').clear(); t.oncomplete = res; t.onerror = res; }); } catch (e) {} }
+
+async function baixar(nome) { const r = await fetch(nome, {cache: 'no-store'}); if (!r.ok) throw new Error('http ' + r.status); return r.json(); }
+let caixas = null;
+const carregar = () => (caixas = caixas || Promise.all([baixar('app.enc.json'), baixar('dados.enc.json')]).catch(e => { caixas = null; throw e; }));
+
+function montar(A, Q) {
+  window.__QG = {dados: A.dados, estado: Q.estado || null, relatorios: Q.relatorios || [], diario: Q.diario || [], meta: Q.meta || {}};
+  const st = document.createElement('style'); st.textContent = A.css; document.head.appendChild(st);
+  $('lock').remove(); document.body.classList.remove('trancado');
+  document.body.insertAdjacentHTML('beforeend', A.html);
+  const sair = $('qg-sair');
+  if (sair) sair.addEventListener('click', async () => { await keyClear(); location.replace(location.pathname); });
+  const s = document.createElement('script'); s.textContent = A.app; document.body.appendChild(s);
+}
+async function entrar(pk) {
+  let cx;
+  try { cx = await carregar(); } catch (e) { const er = new Error('rede'); er.rede = true; throw er; }
+  const A = await abrir(pk, cx[0]), Q = await abrir(pk, cx[1]);
+  montar(A, Q);
+}
+
+$('lockform').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const btn = $('lk-go'), m = $('lk-msg');
+  if (!(window.crypto && crypto.subtle)) { m.textContent = 'Abra esta página pelo endereço com https.'; return; }
+  const email = $('lk-user').value, pw = $('lk-pw').value, lembrar = $('lk-rem').checked;
+  btn.disabled = true; m.className = 'info'; m.textContent = 'Verificando…';
+  let pk = null;
+  try { pk = await chave(email, pw); } catch (e) { pk = null; }
+  if (!pk) { m.className = ''; m.textContent = 'E-mail ou senha incorretos.'; btn.disabled = false; $('lk-pw').focus(); return; }
+  $('lk-pw').value = '';
+  try {
+    await entrar(pk);
+    if (lembrar) await keyPut(pk);
+  } catch (e) {
+    m.className = '';
+    m.textContent = e && e.rede ? 'Não consegui baixar o QG. Confira a internet e tente de novo.' : 'A senha está certa, mas o QG não abriu. Avise no chat.';
+    btn.disabled = false;
+  }
+});
+
+carregar().catch(() => {});
+(async () => {
+  const k = (window.crypto && crypto.subtle) ? await keyGet() : null;
+  if (!k) { $('lk-user').focus(); return; }
+  try { await entrar(k); }
+  catch (e) { if (!(e && e.rede)) await keyClear(); $('lk-user').focus(); }
+})();
+}
+</script>
+</body>
+</html>
