@@ -75,6 +75,11 @@ async function abrir(pk, caixa) {
   const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64d(caixa.iv)}, ck, b64d(caixa.ct));
   return JSON.parse(new TextDecoder().decode(pt));
 }
+async function abrirBytes(pk, caixa) {
+  const ck = await crypto.subtle.unwrapKey('raw', b64d(caixa.ek), pk, {name: 'RSA-OAEP'}, {name: 'AES-GCM'}, false, ['decrypt']);
+  return crypto.subtle.decrypt({name: 'AES-GCM', iv: b64d(caixa.iv)}, ck, b64d(caixa.ct));
+}
+const hex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join('');
 
 function kdb() { return new Promise((res, rej) => { const r = indexedDB.open('qg-chave', 1); r.onupgradeneeded = () => r.result.createObjectStore('k'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
 async function keyGet() { try { const d = await kdb(); return await new Promise(res => { const q = d.transaction('k').objectStore('k').get(V.kid); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); } catch (e) { return null; } }
@@ -85,8 +90,19 @@ async function baixar(nome) { const r = await fetch(nome, {cache: 'no-store'}); 
 let caixas = null;
 const carregar = () => (caixas = caixas || Promise.all([baixar('app.enc.json'), baixar('dados.enc.json')]).catch(e => { caixas = null; throw e; }));
 
-function montar(A, Q) {
+function montar(A, Q, pk) {
   window.__QG = {dados: A.dados, estado: Q.estado || null, relatorios: Q.relatorios || [], diario: Q.diario || [], meta: Q.meta || {}};
+  // arquivos dos projetos: cifrados no servidor, abertos aqui com a chave de quem entrou
+  window.__QG.baixar = async a => {
+    const r = await fetch(a.arquivo, {cache: 'no-store'});
+    if (!r.ok) throw new Error('http ' + r.status);
+    const bytes = await abrirBytes(pk, await r.json());
+    if (a.sha256 && hex(await crypto.subtle.digest('SHA-256', bytes)) !== a.sha256) throw new Error('arquivo diferente do registrado');
+    const url = URL.createObjectURL(new Blob([bytes], {type: a.mime || 'application/octet-stream'}));
+    const el = document.createElement('a'); el.href = url; el.download = a.nome;
+    document.body.appendChild(el); el.click(); el.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  };
   const st = document.createElement('style'); st.textContent = A.css; document.head.appendChild(st);
   $('lock').remove(); document.body.classList.remove('trancado');
   document.body.insertAdjacentHTML('beforeend', A.html);
@@ -98,7 +114,7 @@ async function entrar(pk) {
   let cx;
   try { cx = await carregar(); } catch (e) { const er = new Error('rede'); er.rede = true; throw er; }
   const A = await abrir(pk, cx[0]), Q = await abrir(pk, cx[1]);
-  montar(A, Q);
+  montar(A, Q, pk);
 }
 
 $('lockform').addEventListener('submit', async ev => {
